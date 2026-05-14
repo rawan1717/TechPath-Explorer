@@ -1,1 +1,84 @@
-<!-- Explore page will display the interactive tech map. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title><%= pageTitle %> | TechPath Explorer</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/explore.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script src="/js/explore.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-compass"></i>
+      <span>TechPath Explorer</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/explore" class="active">Explore</a>
+      <a href="/quiz">Quiz</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/login" class="login-link">Login</a>
+    </div>
+  </nav>
+
+  <main class="explore-page">
+    <section class="explore-hero">
+      <p class="eyebrow">Interactive Tech Map</p>
+      <h1>Explore Your Future in Tech</h1>
+      <p>
+        Discover different computer science career paths, compare skills and tools,
+        and choose the path that matches your interests.
+      </p>
+    </section>
+
+    <section class="filter-section">
+      <button class="filter-btn active" data-category="All">All</button>
+      <button class="filter-btn" data-category="Development">Development</button>
+      <button class="filter-btn" data-category="AI & Data">AI & Data</button>
+      <button class="filter-btn" data-category="Security">Security</button>
+      <button class="filter-btn" data-category="Design">Design</button>
+      <button class="filter-btn" data-category="Infrastructure">Infrastructure</button>
+    </section>
+
+    <section class="paths-grid">
+      <% paths.forEach(path => { %>
+        <article class="path-card <%= path.colorClass %>" data-category="<%= path.category %>">
+          <div class="path-icon">
+            <i class="<%= path.icon %>"></i>
+          </div>
+
+          <span class="category-badge"><%= path.category %></span>
+
+          <h2><%= path.title %></h2>
+
+          <p class="path-description">
+            <%= path.shortDescription %>
+          </p>
+
+          <span class="difficulty-badge">
+            <%= path.difficulty %>
+          </span>
+
+          <div class="path-actions">
+            <a href="/paths/<%= path._id %>" class="primary-btn">View Details</a>
+
+            <button class="secondary-btn save-path-btn" data-path-id="<%= path._id %>">
+              Save Path
+            </button>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+
+</body>
+</html>
