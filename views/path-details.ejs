@@ -1,1 +1,97 @@
-<!-- Path details page will display detailed information about one career path. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title><%= pageTitle %> | TechPath Explorer</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/explore.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script src="/js/explore.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-compass"></i>
+      <span>TechPath Explorer</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/explore">Explore</a>
+      <a href="/quiz">Quiz</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/login" class="login-link">Login</a>
+    </div>
+  </nav>
+
+  <main class="details-page">
+    <a href="/explore" class="back-link">← Back to Tech Map</a>
+
+    <section class="details-card <%= path.colorClass %>">
+      <div class="details-header">
+        <div class="path-icon large">
+          <i class="<%= path.icon %>"></i>
+        </div>
+
+        <div class="details-title-area">
+          <p class="eyebrow">Career Path</p>
+          <h1><%= path.title %></h1>
+
+          <div class="details-badges">
+            <span class="category-badge"><%= path.category %></span>
+            <span class="difficulty-badge"><%= path.difficulty %></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="details-description">
+        <%= path.description %>
+      </p>
+
+      <div class="details-grid">
+        <div class="info-box">
+          <h2>Skills</h2>
+          <ul>
+            <% path.skills.forEach(skill => { %>
+              <li><%= skill %></li>
+            <% }) %>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h2>Tools</h2>
+          <ul>
+            <% path.tools.forEach(tool => { %>
+              <li><%= tool %></li>
+            <% }) %>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h2>Beginner Projects</h2>
+          <ul>
+            <% path.projects.forEach(project => { %>
+              <li><%= project %></li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+
+      <div class="details-actions">
+        <button class="primary-btn save-path-btn" data-path-id="<%= path._id %>">
+          Save to Favorites
+        </button>
+
+        <a href="/explore" class="secondary-link">Explore Other Paths</a>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
