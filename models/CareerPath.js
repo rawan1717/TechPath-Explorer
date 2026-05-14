@@ -1,0 +1,1 @@
+// CareerPath model will define the structure of career path data.
