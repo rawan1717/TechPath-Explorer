@@ -8,7 +8,6 @@
 
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/explore.css">
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
@@ -32,39 +31,30 @@
 
     <section class="explore-hero">
       <p class="eyebrow">Personal Dashboard</p>
-
       <h1>Favorites & Notes Dashboard</h1>
-
-      <p>
-        Save your favorite career paths and keep notes about your learning journey.
-      </p>
+      <p>Save your favorite career paths and keep notes about your learning journey.</p>
     </section>
 
     <section class="paths-grid">
 
-      <!-- Favorites -->
       <article class="path-card">
         <h2>Favorites</h2>
 
         <% if (favorites.length === 0) { %>
           <p>No favorites yet.</p>
         <% } else { %>
-
           <% favorites.forEach(favorite => { %>
             <div class="category-badge" style="margin-bottom:10px;">
               <%= favorite.pathId.title %>
             </div>
           <% }) %>
-
         <% } %>
       </article>
 
-      <!-- Notes -->
       <article class="path-card">
         <h2>Notes</h2>
 
-        <form action="/api/dashboard/note" method="POST" style="margin-bottom:20px;">
-
+        <form action="/api/notes" method="POST" style="margin-bottom:20px;">
           <textarea
             name="content"
             placeholder="Write a learning note..."
@@ -81,21 +71,15 @@
             "
           ></textarea>
 
-          <button
-            type="submit"
-            class="primary-btn"
-          >
+          <button type="submit" class="primary-btn">
             Add Note
           </button>
-
         </form>
 
         <% if (notes.length === 0) { %>
           <p>No notes yet.</p>
         <% } else { %>
-
           <% notes.forEach(note => { %>
-
             <div
               class="path-description"
               style="
@@ -107,11 +91,8 @@
             >
               <%= note.content %>
             </div>
-
           <% }) %>
-
         <% } %>
-
       </article>
 
     </section>

@@ -2,13 +2,7 @@ const mongoose = require("mongoose");
 
 const noteSchema = new mongoose.Schema(
   {
-    pathId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "CareerPath",
-      required: true
-    },
-
-    text: {
+    content: {
       type: String,
       required: true,
       trim: true

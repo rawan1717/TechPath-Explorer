@@ -25,7 +25,7 @@ const Note = require("./models/Note");
 app.get("/dashboard", async (req, res) => {
   try {
     const favorites = await Favorite.find().populate("pathId");
-    const notes = await Note.find().populate("pathId");
+    const notes = await Note.find();
 
     res.render("dashboard", {
       favorites,

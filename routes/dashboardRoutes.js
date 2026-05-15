@@ -8,7 +8,7 @@ const Note = require("../models/Note");
 router.get("/dashboard", async (req, res) => {
   try {
     const favorites = await Favorite.find().populate("pathId");
-    const notes = await Note.find().populate("pathId");
+    const notes = await Note.find();
 
     res.json({
       favorites,
@@ -38,6 +38,25 @@ router.post("/favorites", async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Error saving favorite"
+    });
+  }
+});
+
+// Add note
+router.post("/notes", async (req, res) => {
+  try {
+    const { content } = req.body;
+
+    const note = new Note({
+      content
+    });
+
+    await note.save();
+
+    res.redirect("/dashboard");
+  } catch (error) {
+    res.status(500).json({
+      message: "Error adding note"
     });
   }
 });
