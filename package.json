@@ -1,0 +1,27 @@
+{
+  "name": "techpath-explorer",
+  "version": "1.0.0",
+  "description": "An interactive web application that helps students explore technology career paths.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aryamsaleh/TechPath-Explorer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aryamsaleh/TechPath-Explorer/issues"
+  },
+  "homepage": "https://github.com/aryamsaleh/TechPath-Explorer#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.2"
+  }
+}
