@@ -2,8 +2,12 @@ const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const path = require("path");
+const dns = require("dns");
+
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const pathRoutes = require("./routes/pathRoutes");
+const quizRoutes = require("./routes/quizRoutes");
 
 dotenv.config();
 
@@ -23,11 +27,16 @@ app.get("/", (req, res) => {
     <h1>TechPath Explorer</h1>
     <p>Welcome to TechPath Explorer.</p>
     <a href="/explore">Start Exploring</a>
+    <br />
+    <a href="/quiz">Take Career Quiz</a>
   `);
 });
 
 // Career paths routes
 app.use("/", pathRoutes);
+
+// Quiz routes
+app.use("/", quizRoutes);
 
 const PORT = process.env.PORT || 3000;
 
