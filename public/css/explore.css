@@ -231,7 +231,9 @@ body {
 .secondary-btn.saved,
 .primary-btn.saved {
   opacity: 0.75;
-  cursor: not-allowed;
+  cursor: pointer;
+  background: #dcfce7;
+  color: #166534;
 }
 
 /* Icon color themes */
