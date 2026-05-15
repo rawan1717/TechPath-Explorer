@@ -46,27 +46,31 @@ class TechMapExplorer {
     this.saveButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const pathId = button.dataset.pathId;
-
-        this.toggleSavePath(pathId, button);
+        this.savePath(pathId, button);
       });
     });
   }
 
-  toggleSavePath(pathId, button) {
-    if (this.savedPaths.has(pathId)) {
-      this.savedPaths.delete(pathId);
+  async savePath(pathId, button) {
+    try {
+      const response = await fetch("/api/favorites", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ pathId })
+      });
 
-      button.textContent = "Save Path";
-      button.classList.remove("saved");
+      const data = await response.json();
 
-      console.log("Unsaved path ID:", pathId);
-    } else {
-      this.savedPaths.add(pathId);
+      console.log(data);
 
       button.textContent = "Saved";
       button.classList.add("saved");
+      button.disabled = true;
 
-      console.log("Saved path ID:", pathId);
+    } catch (error) {
+      console.error("Error saving favorite:", error);
     }
   }
 }

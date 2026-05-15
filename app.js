@@ -21,6 +21,25 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static(path.join(__dirname, "public")));
 
+app.use("/api", require("./routes/dashboardRoutes"));
+
+const Favorite = require("./models/Favorite");
+const Note = require("./models/Note");
+
+app.get("/dashboard", async (req, res) => {
+  try {
+    const favorites = await Favorite.find().populate("pathId");
+    const notes = await Note.find();
+
+    res.render("dashboard", {
+      favorites,
+      notes
+    });
+  } catch (error) {
+    res.status(500).send("Error loading dashboard");
+  }
+});
+
 // Home page
 app.get("/", (req, res) => {
   res.send(`
