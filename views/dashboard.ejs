@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Dashboard</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f5f7fb;
+      padding:40px;
+    }
+
+    h1{
+      color:#222;
+    }
+
+    .section{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      margin-top:20px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .card{
+      padding:12px;
+      margin-top:10px;
+      background:#eef2ff;
+      border-radius:8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Favorites & Notes Dashboard</h1>
+
+  <div class="section">
+    <h2>Favorites</h2>
+
+    <% if(favorites.length === 0){ %>
+      <p>No favorites yet.</p>
+    <% } %>
+
+    <% favorites.forEach(favorite => { %>
+      <div class="card">
+        <p><%= favorite.pathId?.title %></p>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="section">
+    <h2>Notes</h2>
+
+    <% if(notes.length === 0){ %>
+      <p>No notes yet.</p>
+    <% } %>
+
+    <% notes.forEach(note => { %>
+      <div class="card">
+        <p><%= note.text %></p>
+      </div>
+    <% }) %>
+  </div>
+
+</body>
+</html>
