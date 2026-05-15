@@ -1,70 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Dashboard</title>
+  <title>Dashboard | TechPath Explorer</title>
 
-  <style>
-    body{
-      font-family: Arial, sans-serif;
-      background:#f5f7fb;
-      padding:40px;
-    }
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/explore.css">
 
-    h1{
-      color:#222;
-    }
-
-    .section{
-      background:white;
-      padding:20px;
-      border-radius:12px;
-      margin-top:20px;
-      box-shadow:0 2px 10px rgba(0,0,0,0.08);
-    }
-
-    .card{
-      padding:12px;
-      margin-top:10px;
-      background:#eef2ff;
-      border-radius:8px;
-    }
-  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-  <h1>Favorites & Notes Dashboard</h1>
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-compass"></i>
+      <span>TechPath Explorer</span>
+    </div>
 
-  <div class="section">
-    <h2>Favorites</h2>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/explore">Explore</a>
+      <a href="/quiz">Quiz</a>
+      <a href="/dashboard" class="active">Dashboard</a>
+    </div>
+  </nav>
 
-    <% if(favorites.length === 0){ %>
-      <p>No favorites yet.</p>
-    <% } %>
+  <main class="explore-page">
 
-    <% favorites.forEach(favorite => { %>
-      <div class="card">
-        <p><%= favorite.pathId?.title %></p>
-      </div>
-    <% }) %>
-  </div>
+    <section class="explore-hero">
+      <p class="eyebrow">Personal Dashboard</p>
 
-  <div class="section">
-    <h2>Notes</h2>
+      <h1>Favorites & Notes Dashboard</h1>
 
-    <% if(notes.length === 0){ %>
-      <p>No notes yet.</p>
-    <% } %>
+      <p>
+        Save your favorite career paths and keep notes about your learning journey.
+      </p>
+    </section>
 
-    <% notes.forEach(note => { %>
-      <div class="card">
-        <p><%= note.text %></p>
-      </div>
-    <% }) %>
-  </div>
+    <section class="paths-grid">
+
+      <article class="path-card">
+        <h2>Favorites</h2>
+
+        <% if (favorites.length === 0) { %>
+          <p>No favorites yet.</p>
+        <% } else { %>
+
+          <% favorites.forEach(favorite => { %>
+            <div class="category-badge" style="margin-bottom:10px;">
+              <%= favorite.pathId.title %>
+            </div>
+          <% }) %>
+
+        <% } %>
+      </article>
+
+      <article class="path-card">
+        <h2>Notes</h2>
+
+        <% if (notes.length === 0) { %>
+          <p>No notes yet.</p>
+        <% } else { %>
+
+          <% notes.forEach(note => { %>
+            <div class="path-description" style="margin-bottom:12px;">
+              <%= note.content %>
+            </div>
+          <% }) %>
+
+        <% } %>
+      </article>
+
+    </section>
+
+  </main>
 
 </body>
 </html>
