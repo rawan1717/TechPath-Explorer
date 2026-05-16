@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="/css/explore.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">◉ TechPath Explorer</div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/explore">Explore</a>
+    <a href="/quiz">Quiz</a>
+    <a href="/dashboard">Dashboard</a>
+  </div>
+</nav>
+
+<section class="quiz-hero">
+  <p>Join TechPath Explorer</p>
+  <h1>Create your account</h1>
+  <p>Start your journey and discover the tech path that fits you best.</p>
+</section>
+
+<div class="auth-card">
+  <form action="/register" method="POST">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button class="auth-btn" type="submit">Register</button>
+  </form>
+
+  <div class="auth-link">
+    <p>Already have account?</p>
+    <a href="/login">Login</a>
+  </div>
+</div>
+
+</body>
+</html>
