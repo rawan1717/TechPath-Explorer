@@ -9,6 +9,7 @@ class TechMapExplorer {
   init() {
     this.setupFilterButtons();
     this.setupSaveButtons();
+    this.setupCardTilt();
   }
 
   setupFilterButtons() {
@@ -46,32 +47,47 @@ class TechMapExplorer {
     this.saveButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const pathId = button.dataset.pathId;
-        this.savePath(pathId, button);
+        this.toggleSavePath(pathId, button);
       });
     });
   }
 
-  async savePath(pathId, button) {
-    try {
-      const response = await fetch("/api/favorites", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ pathId })
-      });
+  toggleSavePath(pathId, button) {
+    if (this.savedPaths.has(pathId)) {
+      this.savedPaths.delete(pathId);
 
-      const data = await response.json();
+      button.textContent = "Save";
+      button.classList.remove("saved");
 
-      console.log(data);
+      console.log("Unsaved path ID:", pathId);
+    } else {
+      this.savedPaths.add(pathId);
 
       button.textContent = "Saved";
       button.classList.add("saved");
-      button.disabled = true;
 
-    } catch (error) {
-      console.error("Error saving favorite:", error);
+      console.log("Saved path ID:", pathId);
     }
+  }
+
+  setupCardTilt() {
+    this.pathCards.forEach((card) => {
+      card.addEventListener("mousemove", (event) => {
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const rotateX = ((y / rect.height) - 0.5) * -5;
+        const rotateY = ((x / rect.width) - 0.5) * 5;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
   }
 }
 

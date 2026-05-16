@@ -42,13 +42,30 @@ app.get("/dashboard", async (req, res) => {
 
 // Home page
 app.get("/", (req, res) => {
-  res.send(`
-    <h1>TechPath Explorer</h1>
-    <p>Welcome to TechPath Explorer.</p>
-    <a href="/explore">Start Exploring</a>
-    <br />
-    <a href="/quiz">Take Career Quiz</a>
-  `);
+  res.render("home", {
+    pageTitle: "Home"
+  });
+});
+
+// Login page
+app.get("/login", (req, res) => {
+  res.render("login", {
+    pageTitle: "Login"
+  });
+});
+
+// Register page
+app.get("/register", (req, res) => {
+  res.render("register", {
+    pageTitle: "Register"
+  });
+});
+
+// Profile page
+app.get("/profile", (req, res) => {
+  res.render("profile", {
+    pageTitle: "Profile"
+  });
 });
 
 // Career paths routes

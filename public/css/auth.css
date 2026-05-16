@@ -1,0 +1,123 @@
+/* =========================
+   Authentication Pages
+   Login / Register / Profile
+   ========================= */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(124, 92, 255, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(47, 128, 237, 0.12), transparent 32%),
+    linear-gradient(135deg, #f7f8ff, #eaf0ff);
+  color: #101828;
+}
+
+.auth-page {
+  min-height: calc(100vh - 104px);
+  padding: 60px 7%;
+}
+
+.auth-hero {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 30px;
+}
+
+.auth-hero .eyebrow {
+  color: #5b4dff;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+
+.auth-hero h1 {
+  margin: 0 0 14px;
+  color: #07143b;
+  font-size: 46px;
+  line-height: 1.1;
+}
+
+.auth-hero p {
+  color: #667085;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.auth-card {
+  width: 430px;
+  max-width: 100%;
+  margin: 20px auto 80px;
+  background: white;
+  padding: 35px;
+  border-radius: 24px;
+  box-shadow: 0 18px 45px rgba(26, 33, 80, 0.08);
+  text-align: center;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid #e3e6f0;
+  border-radius: 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #6675ff;
+}
+
+.auth-card button,
+.logout-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #6172ff, #9b6bff);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-card p {
+  color: #667085;
+  margin-top: 18px;
+}
+
+.auth-card a {
+  color: #6172ff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.profile-icon {
+  width: 95px;
+  height: 95px;
+  margin: 0 auto 20px;
+  border-radius: 28px;
+  background: #eef1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  color: #6172ff;
+}
+
+@media (max-width: 600px) {
+  .auth-page {
+    padding: 40px 6%;
+  }
+
+  .auth-hero h1 {
+    font-size: 34px;
+  }
+
+  .auth-card {
+    padding: 26px;
+  }
+}
