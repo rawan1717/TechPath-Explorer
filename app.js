@@ -47,6 +47,27 @@ app.get("/", (req, res) => {
   });
 });
 
+// Login page
+app.get("/login", (req, res) => {
+  res.render("login", {
+    pageTitle: "Login"
+  });
+});
+
+// Register page
+app.get("/register", (req, res) => {
+  res.render("register", {
+    pageTitle: "Register"
+  });
+});
+
+// Profile page
+app.get("/profile", (req, res) => {
+  res.render("profile", {
+    pageTitle: "Profile"
+  });
+});
+
 // Career paths routes
 app.use("/", pathRoutes);
 

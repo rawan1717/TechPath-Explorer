@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="tech-navbar">
+  <div class="logo">
+    <div class="logo-icon">
+      <i class="fa-solid fa-compass"></i>
+    </div>
+    <span>TechPath Explorer</span>
+  </div>
+
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/explore">Explore</a>
+    <a href="/quiz">Quiz</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/login" class="profile-circle active">
+      <i class="fa-regular fa-user"></i>
+    </a>
+  </div>
+</nav>
+
+<main class="auth-page">
+  <section class="auth-hero">
+    <p class="eyebrow">Welcome Back</p>
+    <h1>Login to your account</h1>
+    <p>Continue exploring your tech path and save your progress.</p>
+  </section>
+
+<section class="auth-card">
+  <form action="/login" method="POST">
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+
+    <p>Do not have account?</p>
+    <a href="/register">Create account</a>
+  </section>
+</main>
+
+</body>
+</html>
