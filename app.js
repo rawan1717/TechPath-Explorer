@@ -8,6 +8,8 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const pathRoutes = require("./routes/pathRoutes");
 const quizRoutes = require("./routes/quizRoutes");
+const session = require("express-session")
+const authRoutes = require("./routes/authRoutes")
 
 dotenv.config();
 
@@ -15,6 +17,7 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(session({secret:"techpathsecret", resave:false, saveUninitialized:false}))
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -73,6 +76,9 @@ app.use("/", pathRoutes);
 
 // Quiz routes
 app.use("/", quizRoutes);
+
+
+app.use("/",authRoutes);
 
 const PORT = process.env.PORT || 3000;
 
