@@ -13,6 +13,7 @@
 
   <script src="/js/explore.js" defer></script>
 </head>
+
 <body>
 
 <nav class="tech-navbar">
@@ -20,6 +21,7 @@
     <div class="logo-icon">
       <i class="fa-solid fa-compass"></i>
     </div>
+
     <span>TechPath Explorer</span>
   </div>
 
@@ -28,74 +30,125 @@
     <a href="/explore" class="active">Explore</a>
     <a href="/quiz">Quiz</a>
     <a href="/dashboard">Dashboard</a>
-    <a href="/login" class="profile-circle">
+
+    <a href="/profile" class="profile-circle">
       <i class="fa-regular fa-user"></i>
     </a>
   </div>
 </nav>
 
-  <main class="details-page">
-    <a href="/explore" class="back-link">← Back to Tech Map</a>
+<main class="details-page">
 
-    <section class="details-card <%= path.colorClass %>">
-      <div class="details-header">
-        <div class="path-icon large">
-          <i class="<%= path.icon %>"></i>
-        </div>
+  <a href="/explore" class="back-link">
+    ← Back to Tech Map
+  </a>
 
-        <div class="details-title-area">
-          <p class="eyebrow">Career Path</p>
-          <h1><%= path.title %></h1>
+  <section class="details-card <%= path.colorClass %>">
 
-          <div class="details-badges">
-            <span class="category-badge"><%= path.category %></span>
-            <span class="difficulty-badge"><%= path.difficulty %></span>
-          </div>
-        </div>
+    <div class="details-header">
+
+      <div class="path-icon large">
+        <i class="<%= path.icon %>"></i>
       </div>
 
-      <p class="details-description">
-        <%= path.description %>
-      </p>
+      <div class="details-title-area">
 
-      <div class="details-grid">
-        <div class="info-box">
-          <h2>Skills</h2>
-          <ul>
-            <% path.skills.forEach(skill => { %>
-              <li><%= skill %></li>
-            <% }) %>
-          </ul>
+        <p class="eyebrow">Career Path</p>
+
+        <h1><%= path.title %></h1>
+
+        <div class="details-badges">
+          <span class="category-badge"><%= path.category %></span>
+          <span class="difficulty-badge"><%= path.difficulty %></span>
         </div>
 
-        <div class="info-box">
-          <h2>Tools</h2>
-          <ul>
-            <% path.tools.forEach(tool => { %>
-              <li><%= tool %></li>
-            <% }) %>
-          </ul>
-        </div>
-
-        <div class="info-box">
-          <h2>Beginner Projects</h2>
-          <ul>
-            <% path.projects.forEach(project => { %>
-              <li><%= project %></li>
-            <% }) %>
-          </ul>
-        </div>
       </div>
 
-      <div class="details-actions">
-        <button class="primary-btn save-path-btn" data-path-id="<%= path._id %>">
-          Save to Favorites
-        </button>
+    </div>
 
-        <a href="/explore" class="secondary-link">Explore Other Paths</a>
+    <p class="details-description">
+      <%= path.description %>
+    </p>
+
+    <div class="details-grid">
+
+      <div class="info-box">
+        <h2>Skills</h2>
+
+        <ul>
+          <% path.skills.forEach(skill => { %>
+            <li><%= skill %></li>
+          <% }) %>
+        </ul>
       </div>
-    </section>
-  </main>
+
+      <div class="info-box">
+        <h2>Tools</h2>
+
+        <ul>
+          <% path.tools.forEach(tool => { %>
+            <li><%= tool %></li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h2>Beginner Projects</h2>
+
+        <ul>
+          <% path.projects.forEach(project => { %>
+            <li><%= project %></li>
+          <% }) %>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="details-actions">
+
+      <% if (isFavorite) { %>
+
+        <form action="/api/favorites/remove" method="POST">
+
+          <input
+            type="hidden"
+            name="pathId"
+            value="<%= path._id %>"
+          >
+
+          <button type="submit" class="primary-btn save-path-btn">
+            Remove Favorite
+          </button>
+
+        </form>
+
+      <% } else { %>
+
+        <form action="/api/favorites" method="POST">
+
+          <input
+            type="hidden"
+            name="pathId"
+            value="<%= path._id %>"
+          >
+
+          <button type="submit" class="primary-btn save-path-btn">
+            Save to Favorites
+          </button>
+
+        </form>
+
+      <% } %>
+
+      <a href="/explore" class="secondary-link">
+        Explore Other Paths
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
 
 </body>
 </html>

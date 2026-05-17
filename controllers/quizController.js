@@ -18,6 +18,13 @@ const getQuizPage = async (req, res) => {
 // Save quiz result to MongoDB
 const saveQuizResult = async (req, res) => {
   try {
+
+    if (!req.session.userId) {
+      return res.status(401).json({
+        message: "Login required"
+      });
+    }
+
     const {
       recommendedPath,
       recommendedPathTitle,
@@ -26,7 +33,7 @@ const saveQuizResult = async (req, res) => {
     } = req.body;
 
     const quizResult = await QuizResult.create({
-      userId: "guest-user",
+      userId: req.session.userId,
       recommendedPath,
       recommendedPathTitle,
       answers,
@@ -37,6 +44,7 @@ const saveQuizResult = async (req, res) => {
       message: "Quiz result saved successfully",
       result: quizResult
     });
+
   } catch (error) {
     res.status(500).json({
       message: "Failed to save quiz result",
@@ -48,11 +56,21 @@ const saveQuizResult = async (req, res) => {
 // Get quiz results
 const getQuizResults = async (req, res) => {
   try {
-    const results = await QuizResult.find({ userId: "guest-user" })
+
+    if (!req.session.userId) {
+      return res.status(401).json({
+        message: "Login required"
+      });
+    }
+
+    const results = await QuizResult.find({
+      userId: req.session.userId
+    })
       .populate("recommendedPath")
       .sort({ createdAt: -1 });
 
     res.status(200).json(results);
+
   } catch (error) {
     res.status(500).json({
       message: "Failed to get quiz results",
@@ -64,9 +82,19 @@ const getQuizResults = async (req, res) => {
 // Delete quiz result
 const deleteQuizResult = async (req, res) => {
   try {
+
+    if (!req.session.userId) {
+      return res.status(401).json({
+        message: "Login required"
+      });
+    }
+
     const { id } = req.params;
 
-    const deletedResult = await QuizResult.findByIdAndDelete(id);
+    const deletedResult = await QuizResult.findOneAndDelete({
+      _id: id,
+      userId: req.session.userId
+    });
 
     if (!deletedResult) {
       return res.status(404).json({
@@ -77,6 +105,7 @@ const deleteQuizResult = async (req, res) => {
     res.status(200).json({
       message: "Quiz result deleted successfully"
     });
+
   } catch (error) {
     res.status(500).json({
       message: "Failed to delete quiz result",

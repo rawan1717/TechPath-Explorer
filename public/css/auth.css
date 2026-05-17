@@ -1,123 +1,219 @@
-/* =========================
-   Authentication Pages
-   Login / Register / Profile
-   ========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background:
-    radial-gradient(circle at top left, rgba(124, 92, 255, 0.16), transparent 30%),
-    radial-gradient(circle at top right, rgba(47, 128, 237, 0.12), transparent 32%),
-    linear-gradient(135deg, #f7f8ff, #eaf0ff);
-  color: #101828;
+*{
+    font-family:"Poppins",sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    text-decoration:none;
+    list-style:none;
 }
 
-.auth-page {
-  min-height: calc(100vh - 104px);
-  padding: 60px 7%;
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(90deg,#e2e2e2,#c9d6ff);
 }
 
-.auth-hero {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto 30px;
+.container{
+    position:relative;
+    width:850px;
+    height:550px;
+    background:#fff;
+    margin:20px;
+    border-radius:30px;
+    box-shadow:0 0 30px rgba(0,0,0,0.2);
+    overflow:hidden;
 }
 
-.auth-hero .eyebrow {
-  color: #5b4dff;
-  font-weight: 800;
-  margin-bottom: 10px;
-  letter-spacing: 0.03em;
+.container h1{
+    font-size:36px;
+    margin:-10px 0;
 }
 
-.auth-hero h1 {
-  margin: 0 0 14px;
-  color: #07143b;
-  font-size: 46px;
-  line-height: 1.1;
+.container p{
+    font-size:14.5px;
+    margin:15px 0;
 }
 
-.auth-hero p {
-  color: #667085;
-  line-height: 1.7;
-  font-size: 16px;
+form{
+    width:100%;
+    position:relative;
+    z-index:9999;
 }
 
-.auth-card {
-  width: 430px;
-  max-width: 100%;
-  margin: 20px auto 80px;
-  background: white;
-  padding: 35px;
-  border-radius: 24px;
-  box-shadow: 0 18px 45px rgba(26, 33, 80, 0.08);
-  text-align: center;
+.form-box{
+    position:absolute;
+    right:0;
+    width:50%;
+    height:100%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    color:#333;
+    text-align:center;
+    padding:40px;
+    z-index:999;
+    pointer-events:auto;
+    transition:0.6s ease-in-out 1.2s, visibility 0s 1s;
 }
 
-.auth-card input {
-  width: 100%;
-  padding: 15px;
-  margin: 10px 0;
-  border: 1px solid #e3e6f0;
-  border-radius: 14px;
-  font-size: 15px;
-  outline: none;
+.container.active .form-box{
+    right:50%;
 }
 
-.auth-card input:focus {
-  border-color: #6675ff;
+.form-box.register{
+    visibility:hidden;
+    pointer-events:none;
 }
 
-.auth-card button,
-.logout-btn {
-  display: inline-block;
-  width: 100%;
-  padding: 15px;
-  margin-top: 15px;
-  border: 0;
-  border-radius: 14px;
-  background: linear-gradient(90deg, #6172ff, #9b6bff);
-  color: white;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
+.container.active .form-box.register{
+    visibility:visible;
+    pointer-events:auto;
 }
 
-.auth-card p {
-  color: #667085;
-  margin-top: 18px;
+.container.active .form-box.login{
+    visibility:hidden;
+    pointer-events:none;
 }
 
-.auth-card a {
-  color: #6172ff;
-  font-weight: bold;
-  text-decoration: none;
+.input-box{
+    position:relative;
+    margin:30px 0;
 }
 
-.profile-icon {
-  width: 95px;
-  height: 95px;
-  margin: 0 auto 20px;
-  border-radius: 28px;
-  background: #eef1ff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 42px;
-  color: #6172ff;
+.input-box input{
+    width:100%;
+    padding:13px 50px 13px 20px;
+    background:#eee;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    font-size:16px;
+    color:#333;
+    font-weight:500;
 }
 
-@media (max-width: 600px) {
-  .auth-page {
-    padding: 40px 6%;
-  }
+.input-box input::placeholder{
+    color:#888;
+    font-weight:400;
+}
 
-  .auth-hero h1 {
-    font-size: 34px;
-  }
+.input-box i{
+    position:absolute;
+    right:20px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:20px;
+}
 
-  .auth-card {
-    padding: 26px;
-  }
+.btn{
+    width:100%;
+    height:48px;
+    background:#7494ec;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    border:none;
+    outline:none;
+    cursor:pointer;
+    font-size:16px;
+    color:#fff;
+    font-weight:600;
+    position:relative;
+    z-index:9999;
+    pointer-events:auto;
+}
+
+.social-icons{
+    display:flex;
+    justify-content:center;
+}
+
+.social-icons a{
+    display:inline-flex;
+    padding:10px;
+    border:2px solid #ccc;
+    font-size:24px;
+    color:#333;
+    margin:0 8px;
+}
+
+.toggle-box{
+    position:absolute;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+}
+
+.toggle-box::before{
+    content:'';
+    position:absolute;
+    left:-250%;
+    width:300%;
+    height:100%;
+    background:#7494ec;
+    border-radius:150px;
+    z-index:1;
+    transition:1.8s ease-in-out;
+}
+
+.container.active .toggle-box::before{
+    left:50%;
+}
+
+.toggle-panel{
+    position:absolute;
+    width:50%;
+    height:100%;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:5;
+    transition:0.6s ease-in-out;
+    pointer-events:auto;
+}
+
+.toggle-panel.toggle-left{
+    left:0;
+    transition-delay:1.2s;
+}
+
+.container.active .toggle-panel.toggle-left{
+    left:-50%;
+    transition-delay:0.6s;
+}
+
+.toggle-panel.toggle-right{
+    right:-50%;
+    transition-delay:0.6s;
+}
+
+.container.active .toggle-panel.toggle-right{
+    right:0;
+    transition-delay:1.2s;
+}
+
+.toggle-panel p{
+    margin-bottom:20px;
+}
+
+.toggle-panel .btn{
+    width:160px;
+    height:46px;
+    background:transparent;
+    border:2px solid #fff;
+    box-shadow:none;
+}
+
+.input-error{
+    color:red;
+    font-size:13px;
+    display:block;
+    margin-top:-15px;
+    margin-bottom:12px;
 }

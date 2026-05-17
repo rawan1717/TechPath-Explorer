@@ -3,8 +3,9 @@ const mongoose = require("mongoose");
 const quizResultSchema = new mongoose.Schema(
   {
     userId: {
-      type: String,
-      default: "guest-user"
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true
     },
 
     recommendedPath: {
