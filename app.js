@@ -22,6 +22,7 @@ const isAuthenticated = require("./middleware/authMiddleware");
 
 const Favorite = require("./models/Favorite");
 const Note = require("./models/Note");
+const QuizResult = require("./models/QuizResult");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -55,13 +56,19 @@ app.get("/dashboard", isAuthenticated, async (req, res) => {
 
     const notes = await Note.find({
       userId: req.session.userId
-    });
+    }).sort({ createdAt: -1 });
+
+    const quizResult = await QuizResult.findOne({
+      userId: req.session.userId
+    }).sort({ createdAt: -1 });
 
     res.render("dashboard", {
       favorites,
-      notes
+      notes,
+      quizResult
     });
   } catch (error) {
+    console.error("Dashboard error:", error);
     res.status(500).send("Error loading dashboard");
   }
 });
