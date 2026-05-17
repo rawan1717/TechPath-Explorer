@@ -5,12 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Profile</title>
+  <title>Profile | TechPath Explorer</title>
 
   <link rel="stylesheet" href="/css/style.css">
 
   <link rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
@@ -45,29 +45,103 @@
 
 <main class="profile-page">
 
-  <div class="profile-card">
+  <section class="profile-hero">
 
-    <div class="profile-icon">
-      <i class="fa-regular fa-user"></i>
+    <p class="profile-eyebrow">
+      <i class="fa-solid fa-user-check"></i>
+      Personal Account
+    </p>
+
+    <h1>Welcome back, <%= user.name %></h1>
+
+    <p class="profile-subtitle">
+      Manage your TechPath journey, continue exploring career paths, and access your saved learning progress.
+    </p>
+
+  </section>
+
+  <section class="profile-layout">
+
+    <div class="profile-card main-profile-card">
+
+      <div class="profile-avatar">
+        <i class="fa-regular fa-user"></i>
+      </div>
+
+      <h2><%= user.name %></h2>
+
+      <p class="profile-email"><%= user.email %></p>
+
+      <div class="profile-status">
+        <span class="status-dot"></span>
+        Active Account
+      </div>
+
+      <div class="profile-buttons">
+
+        <a href="/dashboard" class="profile-btn">
+          <i class="fa-solid fa-chart-line"></i>
+          Go to Dashboard
+        </a>
+
+        <a href="/logout" class="profile-btn logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Logout
+        </a>
+
+      </div>
+
     </div>
 
-    <h1><%= user.name %></h1>
+    <div class="profile-info-grid">
 
-    <p><%= user.email %></p>
+      <div class="profile-info-card">
+        <div class="info-icon">
+          <i class="fa-solid fa-map"></i>
+        </div>
 
-    <div class="profile-buttons">
+        <h3>Explore Career Paths</h3>
+        <p>Browse different technology fields and discover what fits your interests.</p>
 
-      <a href="/dashboard" class="profile-btn">
-        Go to Dashboard
-      </a>
+        <a href="/explore">Explore now</a>
+      </div>
 
-      <a href="/logout" class="profile-btn logout-btn">
-        Logout
-      </a>
+      <div class="profile-info-card">
+        <div class="info-icon">
+          <i class="fa-solid fa-compass"></i>
+        </div>
+
+        <h3>Career Quiz</h3>
+        <p>Take the quiz to receive a suggested technology career path.</p>
+
+        <a href="/quiz">Take quiz</a>
+      </div>
+
+      <div class="profile-info-card">
+        <div class="info-icon">
+          <i class="fa-solid fa-bookmark"></i>
+        </div>
+
+        <h3>Saved Paths</h3>
+        <p>View your favorite paths and learning notes from your dashboard.</p>
+
+        <a href="/dashboard">View dashboard</a>
+      </div>
+
+      <div class="profile-info-card">
+        <div class="info-icon">
+          <i class="fa-solid fa-note-sticky"></i>
+        </div>
+
+        <h3>Learning Notes</h3>
+        <p>Keep track of important notes while exploring your learning journey.</p>
+
+        <a href="/dashboard">Manage notes</a>
+      </div>
 
     </div>
 
-  </div>
+  </section>
 
 </main>
 
