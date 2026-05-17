@@ -57,14 +57,19 @@ class TechMapExplorer {
           return;
         }
 
+        const isSaved = button.classList.contains("saved");
+
         try {
-          const response = await fetch("/api/favorites", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ pathId })
-          });
+          const response = await fetch(
+            isSaved ? `/api/favorites/by-path/${pathId}` : "/api/favorites",
+            {
+              method: isSaved ? "DELETE" : "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: isSaved ? null : JSON.stringify({ pathId })
+            }
+          );
 
           if (response.status === 401) {
             window.location.href = "/login";
@@ -72,21 +77,37 @@ class TechMapExplorer {
           }
 
           if (!response.ok) {
-            console.error("Error saving favorite");
+            console.error("Error updating favorite");
             return;
           }
 
-          button.textContent = "Saved";
-          button.classList.add("saved");
-          button.style.backgroundColor = "#22c55e";
-          button.style.borderColor = "#22c55e";
-          button.style.color = "#ffffff";
+          if (isSaved) {
+            this.setButtonUnsaved(button);
+          } else {
+            this.setButtonSaved(button);
+          }
 
         } catch (error) {
-          console.error("Error saving favorite:", error);
+          console.error("Error updating favorite:", error);
         }
       });
     });
+  }
+
+  setButtonSaved(button) {
+    button.textContent = "Saved";
+    button.classList.add("saved");
+    button.style.backgroundColor = "#22c55e";
+    button.style.borderColor = "#22c55e";
+    button.style.color = "#ffffff";
+  }
+
+  setButtonUnsaved(button) {
+    button.textContent = "Save";
+    button.classList.remove("saved");
+    button.style.backgroundColor = "";
+    button.style.borderColor = "";
+    button.style.color = "";
   }
 
   setupCardTilt() {

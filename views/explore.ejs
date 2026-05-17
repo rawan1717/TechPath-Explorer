@@ -56,7 +56,8 @@
   <section class="filter-section">
     <button type="button" class="filter-btn active" data-category="All">All</button>
     <button type="button" class="filter-btn" data-category="Development">Development</button>
-    <button type="button" class="filter-btn" data-category="AI & Data">AI & Data</button>
+    <button type="button" class="filter-btn" data-category="AI">AI</button>
+    <button type="button" class="filter-btn" data-category="Data">Data</button>
     <button type="button" class="filter-btn" data-category="Security">Security</button>
     <button type="button" class="filter-btn" data-category="Design">Design</button>
     <button type="button" class="filter-btn" data-category="Infrastructure">Infrastructure</button>
@@ -64,6 +65,8 @@
 
   <section class="paths-grid">
     <% paths.forEach((path, index) => { %>
+      <% const isSaved = savedPathIds && savedPathIds.includes(path._id.toString()); %>
+
       <article
         class="path-card <%= path.colorClass %>"
         data-category="<%= path.category %>"
@@ -108,10 +111,13 @@
 
             <button
               type="button"
-              class="save-path-btn save-mini-btn"
+              class="save-path-btn save-mini-btn <%= isSaved ? 'saved' : '' %>"
               data-path-id="<%= path._id %>"
+              <% if (isSaved) { %>
+                style="background-color: #22c55e; border-color: #22c55e; color: #ffffff;"
+              <% } %>
             >
-              Save
+              <%= isSaved ? 'Saved' : 'Save' %>
             </button>
           </div>
         </div>

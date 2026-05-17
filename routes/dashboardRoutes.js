@@ -77,6 +77,34 @@ router.post("/favorites", async (req, res) => {
   }
 });
 
+// API: Delete favorite by path id
+// This is used by the Save/Saved button in Explore and Path Details.
+router.delete("/favorites/by-path/:pathId", async (req, res) => {
+  try {
+    if (!requireLogin(req, res)) return;
+
+    const deletedFavorite = await Favorite.findOneAndDelete({
+      pathId: req.params.pathId,
+      userId: req.session.userId
+    });
+
+    if (!deletedFavorite) {
+      return res.status(404).json({
+        message: "Favorite not found"
+      });
+    }
+
+    res.json({
+      message: "Favorite removed successfully"
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Error removing favorite"
+    });
+  }
+});
+
 // API: Delete favorite by favorite id
 router.delete("/favorites/:id", async (req, res) => {
   try {

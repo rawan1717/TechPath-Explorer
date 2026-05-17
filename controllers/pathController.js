@@ -78,7 +78,8 @@ const seedDefaultPaths = async () => {
       icon: "fa-solid fa-pen-nib",
       colorClass: "pink",
       quizTags: ["design", "creativity", "prototype", "visuals"]
-    },{
+    },
+    {
       title: "Cloud Computing",
       category: "Infrastructure",
       shortDescription: "Deploy and manage applications using cloud services.",
@@ -103,9 +104,20 @@ const getExplorePage = async (req, res) => {
 
     const paths = await CareerPath.find().sort({ title: 1 });
 
+    let savedPathIds = [];
+
+    if (req.session.userId) {
+      const favorites = await Favorite.find({
+        userId: req.session.userId
+      });
+
+      savedPathIds = favorites.map((favorite) => favorite.pathId.toString());
+    }
+
     res.render("explore", {
       pageTitle: "Explore Tech Paths",
-      paths
+      paths,
+      savedPathIds
     });
 
   } catch (error) {
@@ -115,7 +127,6 @@ const getExplorePage = async (req, res) => {
 
 const getPathDetailsPage = async (req, res) => {
   try {
-
     const path = await CareerPath.findById(req.params.id);
 
     if (!path) {
@@ -125,7 +136,6 @@ const getPathDetailsPage = async (req, res) => {
     let isFavorite = false;
 
     if (req.session.userId) {
-
       const favorite = await Favorite.findOne({
         pathId: path._id,
         userId: req.session.userId
@@ -145,9 +155,10 @@ const getPathDetailsPage = async (req, res) => {
   } catch (error) {
     res.status(500).send("Failed to load career path details.");
   }
-};const getAllPaths = async (req, res) => {
-  try {
+};
 
+const getAllPaths = async (req, res) => {
+  try {
     await seedDefaultPaths();
 
     const paths = await CareerPath.find().sort({ title: 1 });
@@ -155,18 +166,15 @@ const getPathDetailsPage = async (req, res) => {
     res.status(200).json(paths);
 
   } catch (error) {
-
     res.status(500).json({
       message: "Failed to get career paths",
       error: error.message
     });
-
   }
 };
 
 const getPathById = async (req, res) => {
   try {
-
     const path = await CareerPath.findById(req.params.id);
 
     if (!path) {
@@ -178,12 +186,10 @@ const getPathById = async (req, res) => {
     res.status(200).json(path);
 
   } catch (error) {
-
     res.status(500).json({
       message: "Failed to get career path details",
       error: error.message
     });
-
   }
 };
 
