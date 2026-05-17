@@ -4,16 +4,20 @@ const dotenv = require("dotenv");
 const path = require("path");
 const dns = require("dns");
 const session = require("express-session");
-
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+const passport = require("passport");
 
 dotenv.config();
+
+require("./config/passport");
+
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 
 const pathRoutes = require("./routes/pathRoutes");
 const quizRoutes = require("./routes/quizRoutes");
 const authRoutes = require("./routes/authRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 const isAuthenticated = require("./middleware/authMiddleware");
 
 const Favorite = require("./models/Favorite");
@@ -23,13 +27,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(session({
-  secret: "techpathsecret",
+  secret: process.env.SESSION_SECRET || "techpathsecret",
   resave: false,
   saveUninitialized: false,
   cookie: {
     maxAge: 1000 * 60 * 60 * 2
   }
 }));
+
+app.use(passport.initialize());
+app.use(passport.session());
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -38,7 +45,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", authRoutes);
 
-app.use("/api", require("./routes/dashboardRoutes"));
+app.use("/api", dashboardRoutes);
 
 app.get("/dashboard", isAuthenticated, async (req, res) => {
   try {
@@ -62,13 +69,6 @@ app.get("/dashboard", isAuthenticated, async (req, res) => {
 app.get("/", (req, res) => {
   res.render("home", {
     pageTitle: "Home"
-  });
-});
-
-app.get("/profile", isAuthenticated, (req, res) => {
-  res.render("profile", {
-    pageTitle: "Profile",
-    user: req.session.user
   });
 });
 
