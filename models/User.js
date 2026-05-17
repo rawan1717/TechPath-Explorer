@@ -10,15 +10,23 @@ const userSchema = new mongoose.Schema(
 
     email: {
       type: String,
-      required: true,
       unique: true,
+      sparse: true,
       trim: true,
       lowercase: true
     },
 
     password: {
+      type: String
+    },
+
+    provider: {
       type: String,
-      required: true
+      default: "local"
+    },
+
+    providerId: {
+      type: String
     }
   },
   {
