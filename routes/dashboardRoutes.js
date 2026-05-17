@@ -4,14 +4,22 @@ const router = express.Router();
 const Favorite = require("../models/Favorite");
 const Note = require("../models/Note");
 
+// Helper: check login
+function requireLogin(req, res) {
+  if (!req.session.userId) {
+    res.status(401).json({
+      message: "Login required"
+    });
+    return false;
+  }
+
+  return true;
+}
+
 // API: Get dashboard data
 router.get("/dashboard", async (req, res) => {
   try {
-    if (!req.session.userId) {
-      return res.status(401).json({
-        message: "Login required"
-      });
-    }
+    if (!requireLogin(req, res)) return;
 
     const favorites = await Favorite.find({
       userId: req.session.userId
@@ -19,7 +27,7 @@ router.get("/dashboard", async (req, res) => {
 
     const notes = await Note.find({
       userId: req.session.userId
-    });
+    }).sort({ createdAt: -1 });
 
     res.json({
       favorites,
@@ -36,11 +44,7 @@ router.get("/dashboard", async (req, res) => {
 // API: Save favorite path
 router.post("/favorites", async (req, res) => {
   try {
-    if (!req.session.userId) {
-      return res.status(401).json({
-        message: "Login required"
-      });
-    }
+    if (!requireLogin(req, res)) return;
 
     const { pathId } = req.body;
 
@@ -50,7 +54,9 @@ router.post("/favorites", async (req, res) => {
     });
 
     if (existingFavorite) {
-      return res.redirect("/dashboard");
+      return res.json({
+        message: "Favorite already exists"
+      });
     }
 
     const newFavorite = new Favorite({
@@ -60,7 +66,9 @@ router.post("/favorites", async (req, res) => {
 
     await newFavorite.save();
 
-    res.redirect("/dashboard");
+    res.json({
+      message: "Favorite saved successfully"
+    });
 
   } catch (error) {
     res.status(500).json({
@@ -69,7 +77,28 @@ router.post("/favorites", async (req, res) => {
   }
 });
 
-// Remove favorite path
+// API: Delete favorite by favorite id
+router.delete("/favorites/:id", async (req, res) => {
+  try {
+    if (!requireLogin(req, res)) return;
+
+    await Favorite.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.session.userId
+    });
+
+    res.json({
+      message: "Favorite removed successfully"
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Error removing favorite"
+    });
+  }
+});
+
+// Form fallback: Remove favorite path
 router.post("/favorites/remove", async (req, res) => {
   try {
     if (!req.session.userId) {
@@ -86,13 +115,31 @@ router.post("/favorites/remove", async (req, res) => {
     res.redirect("/dashboard");
 
   } catch (error) {
+    res.status(500).send("Error removing favorite");
+  }
+});
+
+// API: Get notes
+router.get("/notes", async (req, res) => {
+  try {
+    if (!requireLogin(req, res)) return;
+
+    const notes = await Note.find({
+      userId: req.session.userId
+    }).sort({ createdAt: -1 });
+
+    res.json({
+      notes
+    });
+
+  } catch (error) {
     res.status(500).json({
-      message: "Error removing favorite"
+      message: "Error loading notes"
     });
   }
 });
 
-// API: Add note
+// API/Form: Add note
 router.post("/notes", async (req, res) => {
   try {
     if (!req.session.userId) {
@@ -111,8 +158,65 @@ router.post("/notes", async (req, res) => {
     res.redirect("/dashboard");
 
   } catch (error) {
+    res.status(500).send("Error adding note");
+  }
+});
+
+// API: Edit note
+router.put("/notes/:id", async (req, res) => {
+  try {
+    if (!requireLogin(req, res)) return;
+
+    const { content } = req.body;
+
+    const updatedNote = await Note.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        userId: req.session.userId
+      },
+      {
+        content
+      },
+      {
+        new: true
+      }
+    );
+
+    if (!updatedNote) {
+      return res.status(404).json({
+        message: "Note not found"
+      });
+    }
+
+    res.json({
+      message: "Note updated successfully",
+      note: updatedNote
+    });
+
+  } catch (error) {
     res.status(500).json({
-      message: "Error adding note"
+      message: "Error updating note"
+    });
+  }
+});
+
+// API: Delete note
+router.delete("/notes/:id", async (req, res) => {
+  try {
+    if (!requireLogin(req, res)) return;
+
+    await Note.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.session.userId
+    });
+
+    res.json({
+      message: "Note deleted successfully"
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Error deleting note"
     });
   }
 });

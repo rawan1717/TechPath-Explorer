@@ -18,18 +18,21 @@ const isAuthenticated = require("./middleware/authMiddleware");
 
 const Favorite = require("./models/Favorite");
 const Note = require("./models/Note");
+const QuizResult = require("./models/QuizResult");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(session({
-  secret: "techpathsecret",
-  resave: false,
-  saveUninitialized: false,
-  cookie: {
-    maxAge: 1000 * 60 * 60 * 2
-  }
-}));
+app.use(
+  session({
+    secret: "techpathsecret",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 2
+    }
+  })
+);
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -37,7 +40,6 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", authRoutes);
-
 app.use("/api", require("./routes/dashboardRoutes"));
 
 app.get("/dashboard", isAuthenticated, async (req, res) => {
@@ -48,13 +50,22 @@ app.get("/dashboard", isAuthenticated, async (req, res) => {
 
     const notes = await Note.find({
       userId: req.session.userId
-    });
+    }).sort({ createdAt: -1 });
+
+    const quizResult = await QuizResult.findOne({
+      userId: req.session.userId
+    })
+      .populate("recommendedPath")
+      .sort({ createdAt: -1 });
 
     res.render("dashboard", {
       favorites,
-      notes
+      notes,
+      quizResult
     });
+
   } catch (error) {
+    console.error("Dashboard error:", error.message);
     res.status(500).send("Error loading dashboard");
   }
 });
@@ -73,7 +84,6 @@ app.get("/profile", isAuthenticated, (req, res) => {
 });
 
 app.use("/", pathRoutes);
-
 app.use("/", isAuthenticated, quizRoutes);
 
 const PORT = process.env.PORT || 3000;

@@ -33,88 +33,92 @@
   </div>
 </nav>
 
-  <main class="explore-page futuristic-map">
-    <div class="grid-background"></div>
-    <div class="floating-glow glow-one"></div>
-    <div class="floating-glow glow-two"></div>
-    <div class="floating-glow glow-three"></div>
+<main class="explore-page futuristic-map">
+  <div class="grid-background"></div>
+  <div class="floating-glow glow-one"></div>
+  <div class="floating-glow glow-two"></div>
+  <div class="floating-glow glow-three"></div>
 
-    <section class="explore-hero">
-      <div class="hero-badge">
-        <i class="fa-solid fa-diagram-project"></i>
-        <span>Interactive Roadmap</span>
-      </div>
+  <section class="explore-hero">
+    <div class="hero-badge">
+      <i class="fa-solid fa-diagram-project"></i>
+      <span>Interactive Roadmap</span>
+    </div>
 
-      <h1>Tech Map</h1>
+    <h1>Tech Map</h1>
 
-      <p>
-        Explore different career paths in computer science. Filter by category,
-        save paths, and click any zone to learn more.
-      </p>
-    </section>
+    <p>
+      Explore different career paths in computer science. Filter by category,
+      save paths, and click any zone to learn more.
+    </p>
+  </section>
 
-    <section class="filter-section">
-      <button class="filter-btn active" data-category="All">All</button>
-      <button class="filter-btn" data-category="Development">Development</button>
-      <button class="filter-btn" data-category="AI & Data">AI & Data</button>
-      <button class="filter-btn" data-category="Security">Security</button>
-      <button class="filter-btn" data-category="Design">Design</button>
-      <button class="filter-btn" data-category="Infrastructure">Infrastructure</button>
-    </section>
+  <section class="filter-section">
+    <button type="button" class="filter-btn active" data-category="All">All</button>
+    <button type="button" class="filter-btn" data-category="Development">Development</button>
+    <button type="button" class="filter-btn" data-category="AI & Data">AI & Data</button>
+    <button type="button" class="filter-btn" data-category="Security">Security</button>
+    <button type="button" class="filter-btn" data-category="Design">Design</button>
+    <button type="button" class="filter-btn" data-category="Infrastructure">Infrastructure</button>
+  </section>
 
-    <section class="paths-grid">
-      <% paths.forEach((path, index) => { %>
-        <article
-          class="path-card <%= path.colorClass %>"
-          data-category="<%= path.category %>"
-          style="--delay: <%= index * 0.08 %>s;"
-        >
-          <div class="platform-wrap">
-            <div class="platform">
-              <div class="platform-glow"></div>
-              <div class="platform-grid"></div>
+  <section class="paths-grid">
+    <% paths.forEach((path, index) => { %>
+      <article
+        class="path-card <%= path.colorClass %>"
+        data-category="<%= path.category %>"
+        style="--delay: <%= index * 0.08 %>s;"
+      >
+        <div class="platform-wrap">
+          <div class="platform">
+            <div class="platform-glow"></div>
+            <div class="platform-grid"></div>
 
-              <div class="platform-detail detail-one"></div>
-              <div class="platform-detail detail-two"></div>
-              <div class="platform-detail detail-three"></div>
+            <div class="platform-detail detail-one"></div>
+            <div class="platform-detail detail-two"></div>
+            <div class="platform-detail detail-three"></div>
 
-              <div class="platform-edge-right"></div>
-              <div class="platform-edge-bottom"></div>
+            <div class="platform-edge-right"></div>
+            <div class="platform-edge-bottom"></div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-tint"></div>
+          <div class="card-glow"></div>
+
+          <div class="card-top">
+            <div class="path-icon">
+              <i class="<%= path.icon %>"></i>
             </div>
+
+            <a href="/paths/<%= path._id %>" class="card-arrow" aria-label="View details">
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
           </div>
 
-          <div class="glass-card">
-            <div class="card-tint"></div>
-            <div class="card-glow"></div>
-
-            <div class="card-top">
-              <div class="path-icon">
-                <i class="<%= path.icon %>"></i>
-              </div>
-
-              <a href="/paths/<%= path._id %>" class="card-arrow" aria-label="View details">
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-
-            <div class="card-text">
-              <span class="category-badge"><%= path.category %></span>
-              <h2><%= path.title %></h2>
-              <p><%= path.shortDescription %></p>
-            </div>
-
-            <div class="card-bottom">
-              <span class="difficulty-badge"><%= path.difficulty %></span>
-
-              <button class="save-path-btn save-mini-btn" data-path-id="<%= path._id %>">
-                Save
-              </button>
-            </div>
+          <div class="card-text">
+            <span class="category-badge"><%= path.category %></span>
+            <h2><%= path.title %></h2>
+            <p><%= path.shortDescription %></p>
           </div>
-        </article>
-      <% }) %>
-    </section>
-  </main>
+
+          <div class="card-bottom">
+            <span class="difficulty-badge"><%= path.difficulty %></span>
+
+            <button
+              type="button"
+              class="save-path-btn save-mini-btn"
+              data-path-id="<%= path._id %>"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </section>
+</main>
 
 </body>
 </html>
