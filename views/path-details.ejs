@@ -106,39 +106,16 @@
 
     <div class="details-actions">
 
-      <% if (isFavorite) { %>
-
-        <form action="/api/favorites/remove" method="POST">
-
-          <input
-            type="hidden"
-            name="pathId"
-            value="<%= path._id %>"
-          >
-
-          <button type="submit" class="primary-btn save-path-btn">
-            Remove Favorite
-          </button>
-
-        </form>
-
-      <% } else { %>
-
-        <form action="/api/favorites" method="POST">
-
-          <input
-            type="hidden"
-            name="pathId"
-            value="<%= path._id %>"
-          >
-
-          <button type="submit" class="primary-btn save-path-btn">
-            Save to Favorites
-          </button>
-
-        </form>
-
-      <% } %>
+      <button
+        type="button"
+        class="primary-btn save-path-btn <%= isFavorite ? 'saved' : '' %>"
+        data-path-id="<%= path._id %>"
+        <% if (isFavorite) { %>
+          style="background: #22c55e; border-color: #22c55e; color: #ffffff;"
+        <% } %>
+      >
+        <%= isFavorite ? 'Saved' : 'Save to Favorites' %>
+      </button>
 
       <a href="/explore" class="secondary-link">
         Explore Other Paths

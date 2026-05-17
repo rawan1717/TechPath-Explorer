@@ -3,7 +3,6 @@ class TechMapExplorer {
     this.filterButtons = document.querySelectorAll(".filter-btn");
     this.pathCards = document.querySelectorAll(".path-card");
     this.saveButtons = document.querySelectorAll(".save-path-btn");
-    this.savedPaths = new Set();
   }
 
   init() {
@@ -14,7 +13,9 @@ class TechMapExplorer {
 
   setupFilterButtons() {
     this.filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+
         const selectedCategory = button.dataset.category;
 
         this.updateActiveFilter(button);
@@ -45,29 +46,68 @@ class TechMapExplorer {
 
   setupSaveButtons() {
     this.saveButtons.forEach((button) => {
-      button.addEventListener("click", () => {
+      button.addEventListener("click", async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
         const pathId = button.dataset.pathId;
-        this.toggleSavePath(pathId, button);
+
+        if (!pathId) {
+          console.error("Missing pathId");
+          return;
+        }
+
+        const isSaved = button.classList.contains("saved");
+
+        try {
+          const response = await fetch(
+            isSaved ? `/api/favorites/by-path/${pathId}` : "/api/favorites",
+            {
+              method: isSaved ? "DELETE" : "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: isSaved ? null : JSON.stringify({ pathId })
+            }
+          );
+
+          if (response.status === 401) {
+            window.location.href = "/login";
+            return;
+          }
+
+          if (!response.ok) {
+            console.error("Error updating favorite");
+            return;
+          }
+
+          if (isSaved) {
+            this.setButtonUnsaved(button);
+          } else {
+            this.setButtonSaved(button);
+          }
+
+        } catch (error) {
+          console.error("Error updating favorite:", error);
+        }
       });
     });
   }
 
-  toggleSavePath(pathId, button) {
-    if (this.savedPaths.has(pathId)) {
-      this.savedPaths.delete(pathId);
+  setButtonSaved(button) {
+    button.textContent = "Saved";
+    button.classList.add("saved");
+    button.style.backgroundColor = "#22c55e";
+    button.style.borderColor = "#22c55e";
+    button.style.color = "#ffffff";
+  }
 
-      button.textContent = "Save";
-      button.classList.remove("saved");
-
-      console.log("Unsaved path ID:", pathId);
-    } else {
-      this.savedPaths.add(pathId);
-
-      button.textContent = "Saved";
-      button.classList.add("saved");
-
-      console.log("Saved path ID:", pathId);
-    }
+  setButtonUnsaved(button) {
+    button.textContent = "Save";
+    button.classList.remove("saved");
+    button.style.backgroundColor = "";
+    button.style.borderColor = "";
+    button.style.color = "";
   }
 
   setupCardTilt() {
@@ -81,7 +121,8 @@ class TechMapExplorer {
         const rotateX = ((y / rect.height) - 0.5) * -5;
         const rotateY = ((x / rect.width) - 0.5) * 5;
 
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        card.style.transform =
+          `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
       });
 
       card.addEventListener("mouseleave", () => {
