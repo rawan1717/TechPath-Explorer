@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title><%= title %></title>
+
+  <link rel="stylesheet" href="/css/quiz.css" />
+  <link rel="stylesheet" href="/css/style.css">
+  <link
+    rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+
+<nav class="tech-navbar">
+  <div class="logo">
+    <div class="logo-icon">
+      <i class="fa-solid fa-compass"></i>
+    </div>
+    <span>TechPath Explorer</span>
+  </div>
+
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/explore">Explore</a>
+    <a href="/quiz" class="active">Quiz</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/profile" class="profile-circle">
+      <i class="fa-regular fa-user"></i>
+    </a>
+  </div>
+</nav>
+
+  <main class="quiz-page">
+    <section class="quiz-header">
+      <div>
+        <p class="eyebrow">Career Compass Quiz</p>
+        <h1>Find the tech path that fits you best</h1>
+        <p>
+          Answer a few questions and we will recommend a career path based on
+          your interests, strengths, and preferred work style.
+        </p>
+      </div>
+
+      <div class="progress-box">
+        <span>Progress</span>
+        <strong id="progressText">0%</strong>
+
+        <div class="progress-bar">
+          <div id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-layout">
+      <div class="questions-card">
+        <form id="quizForm">
+          <div id="questionsContainer"></div>
+
+          <div class="quiz-actions">
+            <button type="submit" class="primary-btn">
+              Show My Result
+            </button>
+
+            <button type="button" id="resetBtn" class="secondary-btn">
+              Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="result-card">
+        <p class="result-label">Your Result</p>
+
+        <div class="result-icon" id="resultIcon">
+          <i class="fa-solid fa-route"></i>
+        </div>
+
+        <p class="small-text">Recommended Path</p>
+
+        <h2 id="resultTitle">Take the quiz first</h2>
+
+        <p id="resultDescription">
+          Your recommended career path will appear here after answering all
+          questions.
+        </p>
+
+        <div id="strengthTags" class="strength-tags"></div>
+
+        <button id="saveResultBtn" class="primary-btn full-width" disabled>
+          Save Result
+        </button>
+
+        <a id="explorePathBtn" class="secondary-link disabled" href="#">
+          Explore this Path
+        </a>
+
+        <p id="saveMessage" class="save-message"></p>
+      </aside>
+    </section>
+  </main>
+
+  <script id="careerPathsData" type="application/json">
+    <%- JSON.stringify(paths) %>
+  </script>
+
+  <script src="/js/quiz.js"></script>
+</body>
+</html>
