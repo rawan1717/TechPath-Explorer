@@ -263,17 +263,32 @@ node app.js
 http://localhost:3000
 Screenshots
 
-Add screenshots here before submission.
 
 Home Page
+<img width="1920" height="1128" alt="Screenshot 2026-05-19 065816" src="https://github.com/user-attachments/assets/364b48fe-be37-4ac7-be11-69783f87f6f0" />
+
 
 Explore / Tech Map Page
+<img width="1920" height="1128" alt="Screenshot 2026-05-19 065827" src="https://github.com/user-attachments/assets/67ae16c8-6bab-4556-98aa-b44f94a4146d" />
+<img width="1920" height="1128" alt="Screenshot 2026-05-19 065836" src="https://github.com/user-attachments/assets/c0189ebb-da2d-4c74-a443-33861e496c9a" />
+<img width="1920" height="1128" alt="Screenshot 2026-05-19 065848" src="https://github.com/user-attachments/assets/9fc30d02-7a5e-4c19-85bc-5a5c5080dfbe" />
+
 
 Quiz Page
+<img width="1920" height="1128" alt="Screenshot 2026-05-19 065919" src="https://github.com/user-attachments/assets/9491d507-6767-4652-a7f2-dd22bfd42009" />
+<img width="1920" height="1128" alt="Screenshot 2026-05-19 065925" src="https://github.com/user-attachments/assets/a9e65f45-cd7f-4445-b9e4-eb231ec739d8" />
+
+
 
 Dashboard Page
 
+<img width="1920" height="1128" alt="Screenshot 2026-05-19 065953" src="https://github.com/user-attachments/assets/114b6915-27bc-4576-9064-d8ee5ab0f695" />
+<img width="1920" height="1128" alt="Screenshot 2026-05-19 065934" src="https://github.com/user-attachments/assets/29b11c77-81c1-4d1c-a9d9-4eaee79b02f0" />
+
+
 Profile Page
+
+![Uploading Screenshot 2026-05-19 070003.png…]()
 
 Future Work
 
