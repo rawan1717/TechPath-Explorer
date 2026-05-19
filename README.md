@@ -159,188 +159,275 @@ Save Favorite          Save Quiz Result
              |
              v
           Logout
+```
 
-          Website Pages
-Page	Description
-Home	Introduces the website and its purpose
-Register	Allows new users to create an account
-Login	Allows users to log in
-Profile	Displays user profile information
-Explore	Displays the interactive tech map
-Path Details	Shows full details about a selected career path
-Quiz	Allows users to take the career recommendation quiz
-Dashboard	Shows saved paths, notes, and quiz recommendation
-REST API Endpoints
-Authentication APIs
-Method	Endpoint	Description
-POST	/auth/register	Register a new user
-POST	/auth/login	Log in an existing user
-GET	/auth/logout	Log out the current user
-Career Path APIs
-Method	Endpoint	Description
-GET	/api/paths	Get all career paths
-GET	/api/paths/:id	Get one career path by ID
-Quiz APIs
-Method	Endpoint	Description
-POST	/api/quiz/result	Save quiz result
-GET	/api/quiz/result	Get quiz results for the logged-in user
-DELETE	/api/quiz/result/:id	Delete a quiz result
-Dashboard, Favorites, and Notes APIs
-Method	Endpoint	Description
-GET	/api/dashboard	Get dashboard data
-POST	/api/favorites	Save a favorite career path
-DELETE	/api/favorites/:id	Remove a favorite career path
-POST	/api/notes	Add a note
-GET	/api/notes	Get user notes
-PUT	/api/notes/:id	Edit a note
-DELETE	/api/notes/:id	Delete a note
-Technologies Used
-HTML
-CSS
-JavaScript
-ES6 Classes
-Node.js
-Express.js
-MongoDB Atlas
-Mongoose
-EJS
-Express Session
-Passport.js
-GitHub
-Object-Oriented JavaScript
+---
+
+## Website Pages
+
+| Page | Description |
+|---|---|
+| Home | Introduces the website and its purpose |
+| Register | Allows new users to create an account |
+| Login | Allows users to log in |
+| Profile | Displays user profile information |
+| Explore | Displays the interactive tech map |
+| Path Details | Shows full details about a selected career path |
+| Quiz | Allows users to take the career recommendation quiz |
+| Dashboard | Shows saved paths, notes, and quiz recommendation |
+
+---
+
+## REST API Endpoints
+
+### Authentication APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Log in an existing user |
+| GET | `/auth/logout` | Log out the current user |
+
+### Career Path APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/paths` | Get all career paths |
+| GET | `/api/paths/:id` | Get one career path by ID |
+
+### Quiz APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/quiz/result` | Save quiz result |
+| GET | `/api/quiz/result` | Get quiz results for the logged-in user |
+| DELETE | `/api/quiz/result/:id` | Delete a quiz result |
+
+### Dashboard, Favorites, and Notes APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/dashboard` | Get dashboard data |
+| POST | `/api/favorites` | Save a favorite career path |
+| DELETE | `/api/favorites/:id` | Remove a favorite career path |
+| POST | `/api/notes` | Add a note |
+| GET | `/api/notes` | Get user notes |
+| PUT | `/api/notes/:id` | Edit a note |
+| DELETE | `/api/notes/:id` | Delete a note |
+
+---
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- ES6 Classes
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- EJS
+- Express Session
+- Passport.js
+- GitHub
+
+---
+
+## Object-Oriented JavaScript
 
 The project includes object-oriented JavaScript in the quiz feature.
 
 Classes used:
 
-class Question
-class Quiz
-class Result
+- `Question`
+- `Quiz`
+- `Result`
 
 These classes help organize quiz questions, user answers, scoring logic, and the final recommendation result.
 
-Database
+---
+
+## Database
 
 The project uses MongoDB Atlas to store persistent data.
 
 Main collections:
 
-users
-careerpaths
-quizresults
-favorites
-notes
+- `users`
+- `careerpaths`
+- `quizresults`
+- `favorites`
+- `notes`
 
 Each user's saved data is connected to their own user ID, so users only see their own quiz results, favorites, and notes.
 
-Setup Instructions
-1. Clone the Repository
+---
+
+## Setup Instructions
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/aryamsaleh/TechPath-Explorer.git
-2. Open the Project Folder
+```
+
+### 2. Open the Project Folder
+
+```bash
 cd TechPath-Explorer
-3. Install Dependencies
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
+```
 
 If PowerShell blocks npm, use:
 
+```bash
 npm.cmd install
-4. Create .env File
+```
 
-Create a .env file in the root folder and add:
+### 4. Create `.env` File
 
+Create a `.env` file in the root folder and add:
+
+```env
 PORT=3000
 MONGO_URI=your_mongodb_connection_string
 SESSION_SECRET=your_session_secret
+```
 
 Example:
 
+```env
 PORT=3000
 MONGO_URI=mongodb+srv://username:password@cluster0.mongodb.net/TechPathExplorer?retryWrites=true&w=majority
 SESSION_SECRET=techpath-secret
-5. Run the Project
+```
+
+### 5. Run the Project
+
+```bash
 node app.js
-6. Open the Website
+```
+
+### 6. Open the Website
+
+```text
 http://localhost:3000
-Screenshots
+```
+
+---
+
+## Screenshots
+
+### Home Page
+
+<img width="1920" height="1128" alt="Home Page" src="https://github.com/user-attachments/assets/2ff74764-d854-4154-8824-c8d97c5ae6c1" />
+
+### Explore / Tech Map Page
+
+<img width="1920" height="1128" alt="Explore" src="https://github.com/user-attachments/assets/1609c535-0587-4afb-8b21-e16a22409ff9" />
 
 
-Home Page
-<img width="1920" height="1128" alt="Screenshot 2026-05-19 065816" src="https://github.com/user-attachments/assets/364b48fe-be37-4ac7-be11-69783f87f6f0" />
+<img width="1920" height="1128" alt="Explore (2)" src="https://github.com/user-attachments/assets/0dff48ad-079f-43fd-9656-5d2732828d9a" />
 
 
-Explore / Tech Map Page
-<img width="1920" height="1128" alt="Screenshot 2026-05-19 065827" src="https://github.com/user-attachments/assets/67ae16c8-6bab-4556-98aa-b44f94a4146d" />
-<img width="1920" height="1128" alt="Screenshot 2026-05-19 065836" src="https://github.com/user-attachments/assets/c0189ebb-da2d-4c74-a443-33861e496c9a" />
-<img width="1920" height="1128" alt="Screenshot 2026-05-19 065848" src="https://github.com/user-attachments/assets/9fc30d02-7a5e-4c19-85bc-5a5c5080dfbe" />
+<img width="1920" height="1128" alt="Explore3" src="https://github.com/user-attachments/assets/fc258343-0c50-4aec-a470-a6aec7ee3e49" />
+
+### Quiz Page
+
+<img width="1920" height="1128" alt="Quiz" src="https://github.com/user-attachments/assets/bebddf76-b6fd-4c5b-a50d-bef005f77af2" />
+
+<img width="1920" height="1128" alt="Quiz2" src="https://github.com/user-attachments/assets/460a0aaa-d0d2-42ae-b5a0-0b561afeb446" />
 
 
-Quiz Page
-<img width="1920" height="1128" alt="Screenshot 2026-05-19 065919" src="https://github.com/user-attachments/assets/9491d507-6767-4652-a7f2-dd22bfd42009" />
-<img width="1920" height="1128" alt="Screenshot 2026-05-19 065925" src="https://github.com/user-attachments/assets/a9e65f45-cd7f-4445-b9e4-eb231ec739d8" />
+### Dashboard Page
+
+<img width="1920" height="1128" alt="Dashboard" src="https://github.com/user-attachments/assets/6032223a-6d27-40f2-8c1c-7c04ee7b06e9" />
+
+<img width="1920" height="1128" alt="Dashboard2" src="https://github.com/user-attachments/assets/13f0be5a-bb31-4670-9e5c-0801420aec10" />
+
+
+### Profile Page
+<img width="1920" height="1128" alt="Profile" src="https://github.com/user-attachments/assets/fdb59bf0-80e7-4776-b22e-3eab08990fa5" />
 
 
 
-Dashboard Page
+### Log in & Register
 
-<img width="1920" height="1128" alt="Screenshot 2026-05-19 065953" src="https://github.com/user-attachments/assets/114b6915-27bc-4576-9064-d8ee5ab0f695" />
-<img width="1920" height="1128" alt="Screenshot 2026-05-19 065934" src="https://github.com/user-attachments/assets/29b11c77-81c1-4d1c-a9d9-4eaee79b02f0" />
+<img width="1920" height="1128" alt="Login Register" src="https://github.com/user-attachments/assets/608954e9-fd9b-49ef-beec-06c635f9b249" />
 
+---
 
-Profile Page
-
-![Uploading Screenshot 2026-05-19 070003.png…]()
-
-Future Work
+## Future Work
 
 Possible future improvements:
 
-Add more career paths.
-Improve the recommendation algorithm.
-Add learning resources for each path.
-Add progress tracking for each user.
-Add badges or achievements.
-Improve mobile responsiveness.
-Add admin panel to manage career paths.
-Add more detailed quiz analytics.
-Resources
-MongoDB Atlas Documentation
-Express.js Documentation
-Mongoose Documentation
-Passport.js Documentation
-Font Awesome Icons
-Google Fonts
-Course lectures and lab materials
-Team Members and Contributions
-Student Name	Main Contribution
-Aryam Alsuayqir	Developed the Tech Map and Career Paths feature, including displaying career path cards, path details, CareerPath model, and career path APIs.
-Norah Alharthi	Developed the Quiz and Recommendation feature, including quiz questions, ES6 classes, recommendation logic, QuizResult model, and quiz result APIs.
-Rawan Bayounis	Developed the Favorites, Notes, and Dashboard feature, including saving/removing favorite paths, adding/editing/deleting notes, and displaying dashboard data.
-Zainab Alduabil	Developed the Authentication and User Profile feature, including register, login, logout, protected routes, user sessions, and user profile page.
-GitHub Collaboration
+- Add more career paths.
+- Improve the recommendation algorithm.
+- Add learning resources for each path.
+- Add progress tracking for each user.
+- Add badges or achievements.
+- Improve mobile responsiveness.
+- Add admin panel to manage career paths.
+- Add more detailed quiz analytics.
+
+---
+
+## Resources
+
+- MongoDB Atlas Documentation
+- Express.js Documentation
+- Mongoose Documentation
+- Passport.js Documentation
+- Font Awesome Icons
+- Google Fonts
+- Course lectures and lab materials
+
+---
+
+## Team Members and Contributions
+
+| Student Name | Main Contribution |
+|---|---|
+| Aryam Alsuayqir | Developed the Tech Map and Career Paths feature, including displaying career path cards, path details, CareerPath model, and career path APIs. |
+| Norah Alharthi | Developed the Quiz and Recommendation feature, including quiz questions, ES6 classes, recommendation logic, QuizResult model, and quiz result APIs. |
+| Rawan Bayounis | Developed the Favorites, Notes, and Dashboard feature, including saving/removing favorite paths, adding/editing/deleting notes, and displaying dashboard data. |
+| Zainab Alduabil | Developed the Authentication and User Profile feature, including register, login, logout, protected routes, user sessions, and user profile page. |
+
+---
+
+## GitHub Collaboration
 
 The team used GitHub for collaboration. Each member worked on a separate feature branch and contributed to the project through commits and pull requests.
 
 Examples of branches:
 
-authentication-system
-feature/tech-map-paths
-feature/quiz-recommendation
-feature/dashboard-notes
-Project Status
+- `authentication-system`
+- `feature/tech-map-paths`
+- `feature/quiz-recommendation`
+- `feature/dashboard-notes`
+
+---
+
+## Project Status
 
 The main features are completed:
 
-Authentication system
-Protected pages
-Interactive career paths
-Quiz recommendation
-Favorites
-Notes
-Dashboard
-MongoDB integration
-REST APIs
-Demo
+- Authentication system
+- Protected pages
+- Interactive career paths
+- Quiz recommendation
+- Favorites
+- Notes
+- Dashboard
+- MongoDB integration
+- REST APIs
 
-Run the project locally and open:
+---
 
-http://localhost:3000
+
